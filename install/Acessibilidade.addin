@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>Acessibilidade</Name>
+    <Assembly>Acessibilidade\Acessibilidade.dll</Assembly>
+    <FullClassName>Acessibilidade.App</FullClassName>
+    <ClientId>43de0a89-edb4-4239-8f70-9b139c006482</ClientId>
+    <VendorId>ACESSIBILIDADE</VendorId>
+    <VendorDescription>Plugin de acessibilidade (NBR 9050 / NBR 16537)</VendorDescription>
+  </AddIn>
+</RevitAddIns>

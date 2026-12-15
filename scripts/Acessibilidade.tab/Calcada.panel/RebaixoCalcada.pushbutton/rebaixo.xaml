@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Rebaixo de calçada"
+        SizeToContent="WidthAndHeight" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen" ShowInTaskbar="False"
+        FontFamily="Segoe UI" FontSize="12">
+    <StackPanel Margin="16" Width="360">
+        <TextBlock TextWrapping="Wrap" Foreground="#555" Margin="0,0,0,10">
+            Depois do OK, clique no piso da calçada junto ao meio-fio. O plugin edita a forma do próprio piso (pontos e linhas de divisão) para criar a rampa e as abas. Clique em quantos pontos quiser e aperte ESC para terminar.
+        </TextBlock>
+
+        <GroupBox Header="Rampa (NBR 9050)" Padding="8" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="90"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="Largura da rampa (cm, mínimo 120)" VerticalAlignment="Center" Margin="0,0,0,6"/>
+                <TextBox Grid.Row="0" Grid.Column="1" x:Name="tb_width" Text="150" Margin="0,0,0,6"/>
+                <TextBlock Grid.Row="1" Text="Inclinação (%, máximo 8,33)" VerticalAlignment="Center" Margin="0,0,0,6"/>
+                <TextBox Grid.Row="1" Grid.Column="1" x:Name="tb_slope" Text="8,33" Margin="0,0,0,6"/>
+                <CheckBox Grid.Row="2" Grid.ColumnSpan="2" x:Name="chk_auto" IsChecked="True" Margin="0,0,0,6"
+                          Content="Medir o desnível calçada/rua automaticamente"/>
+                <TextBlock Grid.Row="3" Text="Desnível se não der para medir (cm)" VerticalAlignment="Center" Margin="0,0,0,6"/>
+                <TextBox Grid.Row="3" Grid.Column="1" x:Name="tb_h" Text="15" Margin="0,0,0,6"/>
+                <CheckBox Grid.Row="4" Grid.ColumnSpan="2" x:Name="chk_snap" IsChecked="True"
+                          Content="Alinhar automaticamente ao meio-fio mais próximo"/>
+            </Grid>
+        </GroupBox>
+
+        <GroupBox Header="Piso tátil de alerta (NBR 16537)" Padding="8" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="90"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <CheckBox Grid.Row="0" Grid.ColumnSpan="2" x:Name="chk_alert" IsChecked="True" Margin="0,0,0,6"
+                          Content="Incluir faixa de alerta na rampa"/>
+                <CheckBox Grid.Row="1" Grid.ColumnSpan="2" x:Name="chk_dir" IsChecked="True" Margin="0,0,0,6"
+                          Content="Piso direcional da faixa de alerta até a linha-guia"/>
+                <TextBlock Grid.Row="2" Text="Placa (cm)" VerticalAlignment="Center" Margin="0,0,0,6"/>
+                <TextBox Grid.Row="2" Grid.Column="1" x:Name="tb_plate" Text="40" Margin="0,0,0,6"/>
+                <TextBlock Grid.Row="3" Text="Distância do meio-fio (cm)" VerticalAlignment="Center" Margin="0,0,0,6"/>
+                <TextBox Grid.Row="3" Grid.Column="1" x:Name="tb_offset" Text="50" Margin="0,0,0,6"/>
+                <TextBlock Grid.Row="4" Text="Cor" VerticalAlignment="Center"/>
+                <ComboBox Grid.Row="4" Grid.Column="1" x:Name="cb_color"/>
+            </Grid>
+        </GroupBox>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="btn_ok" Content="OK" Padding="20,4" Margin="0,0,6,0" IsDefault="True" FontWeight="SemiBold"/>
+            <Button x:Name="btn_cancel" Content="Cancelar" Padding="10,4" IsCancel="True"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

@@ -1,0 +1,4 @@
+title: Barras PCD
+tooltip: Clique no sanitário e o plugin acha as bacias e os lavatórios, confere alturas e distâncias contra a NBR 9050 (seção 7), oferece adequar as louças e coloca as barras de apoio nas posições e alturas da norma. As famílias das barras são geradas pelo próprio plugin, não precisam estar no projeto.
+author: Piso Tátil
+context: doc-project

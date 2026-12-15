@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Barras PCD (NBR 9050)"
+        SizeToContent="WidthAndHeight" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen" ShowInTaskbar="False"
+        FontFamily="Segoe UI" FontSize="12">
+    <StackPanel Margin="16" Width="400">
+        <TextBlock TextWrapping="Wrap" Foreground="#555" Margin="0,0,0,10">
+            Depois do OK, clique dentro de cada sanitário (em planta). O plugin acha as bacias e os lavatórios, confere a norma, mostra o que está fora e coloca as barras. Quando terminar, clique em "Concluído". Se já houver ambientes selecionados, ele usa a seleção.
+        </TextBlock>
+
+        <GroupBox Header="Lavatório (7.8)" Padding="8" Margin="0,0,0,10">
+            <StackPanel>
+                <TextBlock Text="Barras do lavatório:" Margin="0,0,0,4"/>
+                <ComboBox x:Name="cb_lav">
+                    <ComboBoxItem Content="Horizontais, uma de cada lado (Fig. 114 a)"/>
+                    <ComboBoxItem Content="Verticais 0,40 m a 0,90 m do piso (Fig. 114 b)"/>
+                </ComboBox>
+            </StackPanel>
+        </GroupBox>
+
+        <GroupBox Header="Área de manobra (7.5 a / 4.3.4)" Padding="8" Margin="0,0,0,10">
+            <StackPanel>
+                <CheckBox x:Name="chk_circle" IsChecked="True" Margin="0,0,0,4"
+                          Content="Desenhar o círculo de giro de 360° (ø 1,50 m) na planta"/>
+                <TextBlock TextWrapping="Wrap" Foreground="#777" FontSize="11"
+                           Text="O plugin sempre confere se o giro cabe. Com a opção marcada, ele também desenha o círculo tracejado no ponto mais livre do ambiente (podendo entrar 0,10 m sob a bacia e 0,30 m sob o lavatório, 7.5 c)."/>
+            </StackPanel>
+        </GroupBox>
+
+        <GroupBox Header="Barras (7.6 / Anexo C)" Padding="8" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="90"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="Diâmetro do tubo (mm, 30 a 45)" VerticalAlignment="Center" Margin="0,0,0,6"/>
+                <TextBox Grid.Row="0" Grid.Column="1" x:Name="tb_diam" Text="35" Margin="0,0,0,6"/>
+                <TextBlock Grid.Row="1" Text="Livre entre parede e barra (mm, mín. 40)" VerticalAlignment="Center" Margin="0,0,0,6"/>
+                <TextBox Grid.Row="1" Grid.Column="1" x:Name="tb_gap" Text="40" Margin="0,0,0,6"/>
+                <CheckBox Grid.Row="2" Grid.ColumnSpan="2" x:Name="chk_replace" IsChecked="True"
+                          Content="Apagar as barras que já existem no ambiente"/>
+            </Grid>
+        </GroupBox>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="btn_ok" Content="OK" Padding="20,4" Margin="0,0,6,0" IsDefault="True" FontWeight="SemiBold"/>
+            <Button x:Name="btn_cancel" Content="Cancelar" Padding="10,4" IsCancel="True"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

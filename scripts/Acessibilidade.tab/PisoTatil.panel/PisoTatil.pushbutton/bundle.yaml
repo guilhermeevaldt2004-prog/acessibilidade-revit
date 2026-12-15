@@ -1,0 +1,6 @@
+title: Piso Tátil
+tooltip: Desenhe o eixo do caminho com linhas de modelo e o plugin cria as placas de piso tátil direcional e de alerta (NBR 16537), coladas na superfície do piso ou da topografia.
+author: Piso Tátil
+context: doc-project
+engine:
+  persistent: true

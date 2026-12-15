@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Piso Tátil - Desenhar caminho"
+        SizeToContent="WidthAndHeight" ResizeMode="NoResize"
+        Topmost="True" ShowInTaskbar="False"
+        WindowStartupLocation="Manual" Left="80" Top="160"
+        FontFamily="Segoe UI" FontSize="12">
+    <StackPanel Margin="14" Width="300">
+        <TextBlock Text="Desenhe o eixo do piso tátil" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8"/>
+        <TextBlock TextWrapping="Wrap" Margin="0,0,0,4">
+            1. Clique em Desenhar linhas: abre a ferramenta de linha do Revit (linha, arco, cadeia, snaps...). As linhas ficam visíveis enquanto você desenha.
+        </TextBlock>
+        <TextBlock TextWrapping="Wrap" Margin="0,0,0,4">
+            2. Desenhe todas as linhas do caminho. Linhas que se tocam viram um percurso contínuo.
+        </TextBlock>
+        <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+            3. Clique em Concluir (não precisa apertar ESC) para escolher as dimensões das placas.
+        </TextBlock>
+        <TextBlock x:Name="preview_info" TextWrapping="Wrap" Foreground="#666" Margin="0,0,0,8" Text=""/>
+        <TextBlock x:Name="status" TextWrapping="Wrap" Foreground="#A0522D" Margin="0,0,0,10" Text=""/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="btn_draw" Content="Desenhar linhas" Padding="10,4" Margin="0,0,6,0"/>
+            <Button x:Name="btn_done" Content="Concluir" Padding="14,4" Margin="0,0,6,0" FontWeight="SemiBold" IsDefault="True"/>
+            <Button x:Name="btn_cancel" Content="Cancelar" Padding="10,4" IsCancel="True"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
