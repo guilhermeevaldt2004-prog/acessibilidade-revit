@@ -47,4 +47,4 @@ O zip sai em `dist\`. O GitHub Actions faz o mesmo a cada push. Para gerar uma r
 
 ## Editar os scripts
 
-Os scripts ficam instalados em `%APPDATA%\Autodesk\Revit\Addins\<versão>\Acessibilidade\scripts`. Alterações em `lib/` valem na próxima vez que o botão é clicado (os módulos são recarregados). Botões novos precisam ser registrados em `src/Acessibilidade/Commands.cs`.
+Os scripts ficam instalados em `%APPDATA%\Autodesk\Revit\Addins\<versão>\Acessibilidade\scripts`. Edite em `scripts/` neste repositório e rode `Atualizar.bat` (na raiz) para copiar para o add-in instalado: vale no próximo clique do botão, sem reabrir o Revit. Botões novos precisam ser registrados em `src/Acessibilidade/Commands.cs`.
